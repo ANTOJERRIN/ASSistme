@@ -1,4 +1,5 @@
 import os
+import math
 
 from dotenv import find_dotenv, load_dotenv
 
@@ -27,7 +28,7 @@ def _float_env(name: str, default: float) -> float:
 
     try:
         value = float(raw_value)
-        if value < 0:
+        if not math.isfinite(value) or value < 0:
             return default
         return value
     except ValueError:
